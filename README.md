@@ -1,5 +1,9 @@
 # @webship.co/workspace-drupal-cms
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-drupal-cms) · [GitHub](https://github.com/webship/workspace-drupal-cms) · [Issues](https://github.com/webship/workspace-drupal-cms/issues) · [Releases](https://github.com/webship/workspace-drupal-cms/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-cms) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Drupal CMS for the [Webship Workspace](https://github.com/webship/workspace) dashboard: one builder
 that makes a real Drupal CMS site in a container (a release, a site template, add-on recipes), a
 Drush tool for the sites it built, the default accounts, the
@@ -14,15 +18,17 @@ It is made from the reference platform plugin,
 [`@webship.co/workspace-wordpress`](https://github.com/webship/workspace-wordpress), and it is the
 whole of the platform: the build, the accounts and the testing hook are the plugin's own functions.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-drupal-cms   # npm install into the dashboard
+bash core/scripts/plugins.sh --require @webship.co/workspace-drupal-cms   # npm install into the dashboard
 bash core/scripts/plugins.sh --activate drupal-cms                            # plugins.drupal-cms in settings.yml
 bash core/scripts/plugins.sh --install drupal-cms                             # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure drupal-cms                           # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require drupal-cms --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -121,6 +127,18 @@ function of the other.
 - **Each tests its own sites.** The Drupal plugin's testing hook leaves a Drupal CMS site alone, and
   this one leaves a Drupal core site alone. The Drupal CMS step pack loads the Drupal core pack by
   itself, so `cucumber.js` lists the Drupal CMS pack only; both packs are in `package.json`.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Drupal CMS (the build makes them with its own tools).
+
+| User | Role in Drupal CMS | What they can do |
+| --- | --- | --- |
+| `administrator` | administrator | Everything |
+| `content_editor` | content_editor | Creates, edits and publishes content and media |
+| `authenticated` | (authenticated, no role) | Own account only |
+
+Roles as Drupal CMS documents them: https://project.pages.drupalcode.org/drupal_cms/
 
 ## The commands
 
